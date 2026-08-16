@@ -1,0 +1,6 @@
+{
+  "name": "Dokter Web - Solusi Digital & IT UMKM",
+  "description": "Platform layanan pembuatan website, manajemen data, otomatisasi form, dan administrasi interaktif dengan sistem booking WA, CMS portofolio & generator link pembayaran untuk UMKM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

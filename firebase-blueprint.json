@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Doctor Web Solusi services catalogue",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "priceStartingFrom": { "type": "number" },
+        "turnaroundDays": { "type": "number" },
+        "targetAudience": { "type": "string" },
+        "shortDescription": { "type": "string" },
+        "keyFeatures": { "type": "array", "items": { "type": "string" } },
+        "suitableFor": { "type": "array", "items": { "type": "string" } },
+        "isPopular": { "type": "boolean" },
+        "badgeText": { "type": "string" },
+        "iconName": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "priceStartingFrom", "turnaroundDays"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Showcase of completed client projects",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "clientName": { "type": "string" },
+        "category": { "type": "string" },
+        "businessType": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "summary": { "type": "string" },
+        "description": { "type": "string" },
+        "detailedDescription": { "type": "string" },
+        "results": { "type": "array", "items": { "type": "string" } },
+        "result": { "type": "string" },
+        "techStack": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "liveUrl": { "type": "string" },
+        "demoUrl": { "type": "string" },
+        "completionDate": { "type": "string" },
+        "completionTime": { "type": "string" }
+      },
+      "required": ["id", "title", "clientName", "category"]
+    },
+    "LeadConsultation": {
+      "title": "LeadConsultation",
+      "description": "Incoming consultation bookings and leads",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "businessType": { "type": "string" },
+        "businessName": { "type": "string" },
+        "selectedService": { "type": "string" },
+        "estimatedBudget": { "type": "string" },
+        "problemDescription": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "notes": { "type": "string" },
+        "calculatorDetails": { "type": "object" }
+      },
+      "required": ["id", "clientName", "whatsappNumber", "businessType", "selectedService", "status", "createdAt"]
+    },
+    "InvoiceItem": {
+      "title": "InvoiceItem",
+      "description": "Generated payment links and invoices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "dpPercentage": { "type": "number" },
+        "dpAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "qrisUrl": { "type": "string" },
+        "bankAccount": { "type": "string" },
+        "accountHolder": { "type": "string" }
+      },
+      "required": ["id", "invoiceNumber", "clientName", "serviceName", "amount", "status", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global settings for brand, contact, and bank info",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "instagram": { "type": "string" },
+        "operatingHours": { "type": "string" },
+        "address": { "type": "string" },
+        "bankBca": { "type": "string" },
+        "bankMandiri": { "type": "string" },
+        "qrisImageUrl": { "type": "string" },
+        "adminPin": { "type": "string" }
+      },
+      "required": ["brandName", "whatsappNumber"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": "ServiceItem",
+      "description": "Collection of all web development services"
+    },
+    "/portfolio/{portfolioId}": {
+      "schema": "PortfolioItem",
+      "description": "Collection of showcase portfolio projects"
+    },
+    "/leads/{leadId}": {
+      "schema": "LeadConsultation",
+      "description": "Collection of incoming consultation leads"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "InvoiceItem",
+      "description": "Collection of client billing invoices and payment links"
+    },
+    "/settings/config": {
+      "schema": "AppSettings",
+      "description": "Singleton configuration document for the application"
+    }
+  }
+}
